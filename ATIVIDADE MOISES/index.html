@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+let sobreviventes = [];
+
+function adicionar(nome) {
+    sobreviventes.push(nome);
+    alert(nome + " foi adicionado!");
+}
+
+function listar() {
+    if (sobreviventes.length == 0) {
+        alert("Nenhum sobrevivente");
+        return;
+    }
+
+    let lista = "";
+
+    for (let i = 0; i < sobreviventes.length; i++) {
+        lista += (i + 1) + " - " + sobreviventes[i] + "\n";
+    }
+
+    alert(lista);
+}
+
+function procurar(nome) {
+    for (let i = 0; i < sobreviventes.length; i++) {
+        if (sobreviventes[i] == nome) {
+            alert("Encontrado na posição " + (i + 1));
+            return;
+        }
+    }
+    alert("Não encontrado");
+}
+
+let opcao;
+
+do {
+    opcao = prompt(
+        "SOBREVIVÊNCIA ZUMBI\n\n" +
+        "1 - Adicionar\n" +
+        "2 - Listar\n" +
+        "3 - Procurar\n" +
+        "0 - Sair"
+    );
+
+    if (opcao == 1) {
+        let nome = prompt("Nome do sobrevivente:");
+        adicionar(nome);
+    }
+
+    if (opcao == 2) {
+        listar();
+    }
+
+    if (opcao == 3) {
+        let nome = prompt("Nome para procurar:");
+        procurar(nome);
+    }
+
+} while (opcao != 0);
+
+</script>
+
+</body>
+</html>
